@@ -1,0 +1,240 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f7f7f7;
+  color: #333;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 60px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  color: #000;
+}
+
+/* =========================
+   CARROSSEL EM CARDS
+========================= */
+.carousel-cards {
+  margin-top: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* área visível do carrossel */
+.cards-wrapper {
+  width: 420px;
+  height: 280px; /* mais alto */
+  position: relative;
+  overflow: visible;
+}
+
+/* card base */
+.card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.6s ease;
+  z-index: 1;
+}
+
+/* card principal */
+.card.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 3;
+}
+
+/* cards ao fundo */
+.card.next-card,
+.card.prev-card {
+  opacity: 0.35;
+  filter: blur(1px);
+  z-index: 2;
+}
+
+.card.next-card {
+  transform: translateX(70px) scale(0.85);
+}
+
+.card.prev-card {
+  transform: translateX(-70px) scale(0.85);
+}
+
+/* imagem */
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* setas */
+.carousel-cards .prev,
+.carousel-cards .next {
+  position: absolute;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  font-size: 22px;
+  padding: 12px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.carousel-cards .prev:hover,
+.carousel-cards .next:hover {
+  background: rgba(0,0,0,0.8);
+  transform: scale(1.1);
+}
+
+.carousel-cards .prev {
+  left: calc(50% - 260px);
+}
+
+.carousel-cards .next {
+  right: calc(50% - 260px);
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+.section {
+  padding: 100px 15%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.section p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* seção escura */
+.section.dark {
+  background: #222;
+  color: #fff;
+}
+
+/* =========================
+   GALERIA
+========================= */
+.gallery {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.gallery img {
+  width: 300px;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   DATAS ESPECIAIS
+========================= */
+.datas {
+  list-style: none;
+  font-size: 20px;
+  line-height: 2.2;
+  margin-top: 20px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  background: #111;
+  color: #aaa;
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 25px;
+  }
+
+  .navbar ul {
+    gap: 15px;
+  }
+
+  .cards-wrapper {
+    width: 300px;
+    height: 220px;
+  }
+
+  .carousel-cards .prev {
+    left: calc(50% - 200px);
+  }
+
+  .carousel-cards .next {
+    right: calc(50% - 200px);
+  }
+
+  .section {
+    padding: 80px 8%;
+  }
+}
